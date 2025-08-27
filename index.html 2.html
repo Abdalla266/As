@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر الرشيدي للمنتجات الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #f9fafb; }
+    header { background: linear-gradient(90deg, #6366f1, #4338ca); color: white; text-align: center; padding: 2rem; }
+    header h1 { font-size: 2.5rem; font-weight: bold; }
+    header p { margin-top: 0.5rem; font-size: 1.2rem; }
+    .section { padding: 40px 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; transition: transform .3s; }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; }
+    .card p { color: #555; }
+    .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; font-weight: bold; color: white; background: linear-gradient(90deg, #6366f1, #4338ca); transition: background .3s; }
+    .btn:hover { background: linear-gradient(90deg, #4338ca, #1e1b4b); }
+    footer { background: #111827; color: #d1d5db; text-align: center; padding: 15px; font-size: 14px; margin-top: 40px; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; z-index: 50; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+    .modal-content { background-color: #fefefe; margin: 10% auto; padding: 20px; border-radius: 12px; width: 90%; max-width: 600px; position: relative; }
+    .close { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
+    .close:hover { color: black; }
+    .product-list { margin-top: 20px; }
+    .product-item { margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+  <script>
+    function openModal(id){ document.getElementById(id).style.display='block'; }
+    function closeModal(id){ document.getElementById(id).style.display='none'; }
+    function buy(product, price, type){
+      let message="";
+      if(type==="pubg" || type==="freefire" || type==="cod" || type==="itunes"){
+        let id="";
+        if(type==="pubg"||type==="freefire") id = prompt("🆔 من فضلك أدخل معرف اللعبة:");
+        message = "مرحباً، أود شراء "+product+" بسعر "+price+(id ? "\nمعرف اللعبة: "+id : "");
+      } else if(type==="starlink"){
+        let email = prompt("📧 أدخل البريد الإلكتروني:");
+        let pass = prompt("🔑 أدخل كلمة المرور:");
+        if(!email || !pass) return;
+        message = "مرحباً، أود الاشتراك في "+product+" بسعر "+price+"\nالبريد الإلكتروني: "+email+"\nكلمة المرور: "+pass;
+      } else if(type==="usdt-buy"){
+        message="مرحباً، أريد شراء USDT.";
+      } else if(type==="usdt-sell"){
+        message="مرحباً، أريد بيع USDT.";
+      }
+      window.open("https://wa.me/249114842129?text="+encodeURIComponent(message), "_blank");
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>متجر الرشيدي للمنتجات الرقمية</h1>
+  <p>وجهتك الأولى للشحن الآمن والسريع ✨</p>
+</header>
+
+<div class="section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  <!-- شدات ببجي -->
+  <div class="card" onclick="openModal('modal-pubg')">
+    <h3>🟢 شدات ببجي</h3>
+    <p>اشحن شداتك بسرعة وأمان وعيش تجربة لعب 🚀</p>
+    <span class="btn mt-2 inline-block">شراء الآن</span>
+  </div>
+
+  <!-- فري فاير -->
+  <div class="card" onclick="openModal('modal-ff')">
+    <h3>🔵 مجوهرات فري فاير</h3>
+    <p>مجوهراتك بأفضل سعر، خلي بطلك أقوى 💎🔥</p>
+    <span class="btn mt-2 inline-block">شراء الآن</span>
+  </div>
+
+  <!-- COD Mobile -->
+  <div class="card" onclick="openModal('modal-cod')">
+    <h3>🔴 شحن Call of Duty Mobile</h3>
+    <p>اشحن CP وعيش القتال الحقيقي 🔫🔥</p>
+    <span class="btn mt-2 inline-block">شراء الآن</span>
+  </div>
+
+  <!-- iTunes -->
+  <div class="card" onclick="openModal('modal-itunes')">
+    <h3>🍎 بطاقات iTunes</h3>
+    <p>احصل على بطاقات iTunes بكل سهولة 🎶🎮</p>
+    <span class="btn mt-2 inline-block">شراء الآن</span>
+  </div>
+
+  <!-- ستارلينك -->
+  <div class="card" onclick="openModal('modal-starlink')">
+    <h3>🟣 اشتراكات ستارلينك</h3>
+    <p>اشترك الآن في Starlink واستمتع بإنترنت بلا حدود 🌍⚡</p>
+    <span class="btn mt-2 inline-block">اشتراك الآن</span>
+  </div>
+
+  <!-- USDT -->
+  <div class="card" onclick="openModal('modal-usdt')">
+    <h3>🟡 الرشيدي P2P | USDT</h3>
+    <p>أفضل أسعار شراء وبيع USDT 🔐</p>
+    <span class="btn mt-2 inline-block">شراء الآن</span>
+  </div>
+
+</div>
+
+<!-- Modals -->
+
+<!-- PUBG Modal -->
+<div id="modal-pubg" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-pubg')">&times;</span>
+    <h2 class="text-xl font-bold mb-4">🟢 شدات ببجي</h2>
+    <div class="product-list">
+      <div class="product-item"><span>325 شدة</span><button class="btn" onclick="buy('325 شدة','19,500 بنكك','pubg')">شراء الآن</button></div>
+      <div class="product-item"><span>660 شدة</span><button class="btn" onclick="buy('660 شدة','39,000 بنكك','pubg')">شراء الآن</button></div>
+      <div class="product-item"><span>1800 شدة</span><button class="btn" onclick="buy('1800 شدة','9,799 بنكك','pubg')">شراء الآن</button></div>
+      <div class="product-item"><span>3850 شدة</span><button class="btn" onclick="buy('3850 شدة','19,499 بنكك','pubg')">شراء الآن</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Free Fire Modal -->
+<div id="modal-ff" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-ff')">&times;</span>
+    <h2 class="text-xl font-bold mb-4">🔵 مجوهرات فري فاير</h2>
+    <div class="product-list">
+      <div class="product-item"><span>110 💎</span><button class="btn" onclick="buy('110 مجوهرة','5,500 بنكك','freefire')">شراء الآن</button></div>
+      <div class="product-item"><span>231 💎</span><button class="btn" onclick="buy('231 مجوهرة','11,000 بنكك','freefire')">شراء الآن</button></div>
+      <div class="product-item"><span>583 💎</span><button class="btn" onclick="buy('583 مجوهرة','22,000 بنكك','freefire')">شراء الآن</button></div>
+      <div class="product-item"><span>1180 💎</span><button class="btn" onclick="buy('1180 مجوهرة','42,000 بنكك','freefire')">شراء الآن</button></div>
+      <div class="product-item"><span>2420 💎</span><button class="btn" onclick="buy('2420 مجوهرة','85,000 بنكك','freefire')">شراء الآن</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- COD Modal -->
+<div id="modal-cod" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-cod')">&times;</span>
+    <h2 class="text-xl font-bold mb-4">🔴 شحن Call of Duty Mobile</h2>
+    <div class="product-list">
+      <div class="product-item"><span>80 CP</span><button class="btn" onclick="buy('80 CP','4,999 بنكك','cod')">شراء الآن</button></div>
+      <div class="product-item"><span>420 CP</span><button class="btn" onclick="buy('420 CP','24,999 بنكك','cod')">شراء الآن</button></div>
+      <div class="product-item"><span>880 CP</span><button class="btn" onclick="buy('880 CP','46,999 بنكك','cod')">شراء الآن</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- iTunes Modal -->
+<div id="modal-itunes" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-itunes')">&times;</span>
+    <h2 class="text-xl font-bold mb-4">🍎 بطاقات iTunes</h2>
+    <div class="product-list">
+      <div class="product-item"><span>$10 iTunes</span><button class="btn" onclick="buy('$10 iTunes','متوفر عند الطلب','itunes')">شراء الآن</button></div>
+      <div class="product-item"><span>$25 iTunes</span><button class="btn" onclick="buy('$25 iTunes','متوفر عند الطلب','itunes')">شراء الآن</button></div>
+      <div class="product-item"><span>$50 iTunes</span><button class="btn" onclick="buy('$50 iTunes','متوفر عند الطلب','itunes')">شراء الآن</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Starlink Modal -->
+<div id="modal-starlink" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-starlink')">&times;</span>
+    <h2 class="text-xl font-bold mb-4">🟣 اشتراكات ستارلينك</h2>
+    <div class="product-list">
+      <div class="product-item"><span>الرواندي</span><button class="btn" onclick="buy('الرواندي','$112 | 418,000 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>الزامبي</span><button class="btn" onclick="buy('الزامبي','$126 | 484,150 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>الكيني</span><button class="btn" onclick="buy('الكيني','$126 | 469,200 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>الملاوي</span><button class="btn" onclick="buy('الملاوي','$114 | 425,500 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>الأوروبي</span><button class="btn" onclick="buy('الأوروبي','$121 | 449,650 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>النيجيري</span><button class="btn" onclick="buy('النيجيري','$40 | 144,900 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>جنوب سوداني</span><button class="btn" onclick="buy('جنوب سوداني','$127 | 430,100 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>اليمني</span><button class="btn" onclick="buy('اليمني','$127 | 430,100 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>الفرنسي</span><button class="btn" onclick="buy('الفرنسي','$108 | 368,000 جنيه','starlink')">اشتراك الآن</button></div>
+      <div class="product-item"><span>القبرصي</span><button class="btn" onclick="buy('القبرصي','$108 | 368,000 جنيه','starlink')">اشتراك الآن</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- USDT Modal -->
+<div id="modal-usdt" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-usdt')">&times;</span>
+    <h2 class="text-xl font-bold mb-4">🟡 الرشيدي P2P | USDT</h2>
+    <div class="flex gap-4">
+      <button class="btn" onclick="buy('USDT','-','usdt-buy')">شراء USDT</button>
+      <button class="btn" onclick="buy('USDT','-','usdt-sell')">بيع USDT</button>
+    </div>
+  </div>
+</div>
+
+<footer>جميع الحقوق محفوظة © 2025 متجر الرشيدي للمنتجات الرقمية</footer>
+
+</body>
+</html>
